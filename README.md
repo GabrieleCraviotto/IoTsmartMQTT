@@ -1,134 +1,159 @@
-🔥 MQTT LAB — ESP32 Distributed System
+# 🔥 MQTT LAB — ESP32 Distributed System
 
 Un laboratorio MQTT basato su 5 ESP32, in cui ogni scheda svolge un compito specifico. La comunicazione avviene tramite un broker MQTT ospitato direttamente su un ESP32.
 
-🧠 Architettura
-ESP32	Ruolo	Funzione
-#1	MQTT Broker	Gestisce e smista i messaggi MQTT
-#2	LED Subscriber	Controlla LED multicolore
-#3	Buzzer Subscriber	Controlla buzzer
-#4	LCD Subscriber	Controlla display LCD I2C
-#5	Universal Subscriber	Riceve tutti i messaggi MQTT
+## 🧠 Architettura
+
+| ESP32 | Ruolo | Funzione |
+| --- | --- | --- |
+| #1 | MQTT Broker | Gestisce e smista i messaggi MQTT |
+| #2 | LED Subscriber | Controlla LED multicolore |
+| #3 | Buzzer Subscriber | Controlla buzzer |
+| #4 | LCD Subscriber | Controlla display LCD I2C |
+| #5 | Universal Subscriber | Riceve tutti i messaggi MQTT |
 
 Tutti gli ESP32 sono collegati alla stessa rete Wi-Fi.
 
-📡 Struttura MQTT
+## 📡 Struttura MQTT
 
 Gli ID permettono di gestire più componenti dello stesso tipo.
 
-Esempi di ID: 1, 2, 3, 4, ecc.
+Esempi di ID: `1`, `2`, `3`, `4`, ecc.
 
-💡 LED
+## 💡 LED
 
-Topics:
+**Topics:**
 
 text
+
+```text
 led/<ID_LED>/colore
 led/<ID_LED>/luminositá
+```
 
+**Payload:**
 
-Payload:
+- `colore`: codice HEX oppure nome comune (`#FF0000`, `rosso`, `blu`, `verde`).
+- `luminositá`: percentuale da 0 a 100.
+  - `0` = spento
+  - `100` = luminosità massima
 
-colore: codice HEX oppure nome comune (#FF0000, rosso, blu, verde).
-luminositá: percentuale da 0 a 100.
-0 = spento
-100 = luminosità massima
-
-Esempio:
+**Esempio:**
 
 text
+
+```text
 Topic: led/1/colore
 Payload: #FF0000
 
 Topic: led/1/luminositá
 Payload: 75
+```
 
-🔊 BUZZER
+## 🔊 BUZZER
 
-Topics:
+**Topics:**
 
 text
+
+```text
 buzzer/<ID_BUZZER>/tempo
 buzzer/<ID_BUZZER>/frequenza
+```
 
+**Payload:**
 
-Payload:
-
-tempo: durata in secondi.
-0 = spegnimento immediato.
-frequenza: frequenza sonora in Hz.
+- `tempo`: durata in secondi.
+  - `0` = spegnimento immediato.
+- `frequenza`: frequenza sonora in Hz.
 
 Ogni buzzer possiede una frequenza predefinita, utilizzata quando non viene specificata una nuova frequenza.
 
-Esempio:
+**Esempio:**
 
 text
+
+```text
 Topic: buzzer/1/tempo
 Payload: 5
 
 Topic: buzzer/1/frequenza
 Payload: 1000
+```
 
-🖥️ LCD
+## 🖥️ LCD
 
-Topic:
+**Topic:**
 
 text
+
+```text
 lcd/<ID_LED>/testo
+```
 
-
-Payload:
+**Payload:**
 
 Testo da visualizzare sul display LCD tramite I2C.
 
-Esempio:
+**Esempio:**
 
 text
+
+```text
 Topic: lcd/1/testo
 Payload: Ciao MQTT!
+```
 
-🌐 ESP32 #5 — Universal Subscriber
+## 🌐 ESP32 #5 — Universal Subscriber
 
 L'ultimo ESP32 è un subscriber universale.
 
 Si iscrive al topic:
 
 text
-#
 
+```text
+#
+```
 
 Riceve tutti i messaggi pubblicati sul broker, indipendentemente dal dispositivo di destinazione.
 
 Non vengono utilizzati topic di stato.
 
-Successivamente ospiterá una pagina web con lo stato dei componenti.
+Successivamente ospiterà una pagina web con lo stato dei componenti.
 
-🔌 Hardware necessario
-5 × ESP32 DevKit
-LED RGB oppure LED addressable WS2812B
-Buzzer compatibili con le uscite dell'ESP32
-Display LCD I2C
-Breadboard e cavetti Dupont
-Alimentazione adeguata ai componenti
-Rete Wi-Fi
-🛠️ Software e librerie
-Arduino IDE
-ESP32 Arduino Core
-Libreria MQTT compatibile con il broker ESP32
-Libreria MQTT client per gli altri ESP32
-ArduinoJson (per eventuali messaggi JSON)
-LiquidCrystal_I2C per il display LCD
-⚙️ Configurazione
-Configurare SSID e password Wi-Fi.
-Configurare l'indirizzo IP del broker MQTT.
-Caricare il firmware del broker su ESP32 #1.
-Caricare i rispettivi firmware sugli ESP32 #2, #3, #4 e #5.
-Collegare i componenti ai rispettivi pin GPIO.
-Avviare il sistema e pubblicare messaggi MQTT.
-🚀 Obiettivo del progetto
+## 🔌 Hardware necessario
+
+- 5 × ESP32 DevKit
+- LED RGB oppure LED addressable WS2812B
+- Buzzer compatibili con le uscite dell'ESP32
+- Display LCD I2C
+- Breadboard e cavetti Dupont
+- Alimentazione adeguata ai componenti
+- Rete Wi-Fi
+
+## 🛠️ Software e librerie
+
+- Arduino IDE
+- ESP32 Arduino Core
+- Libreria MQTT compatibile con il broker ESP32
+- Libreria MQTT client per gli altri ESP32
+- ArduinoJson (per eventuali messaggi JSON)
+- LiquidCrystal\_I2C per il display LCD
+
+## ⚙️ Configurazione
+
+1. Configurare SSID e password Wi-Fi.
+2. Configurare l'indirizzo IP del broker MQTT.
+3. Caricare il firmware del broker su ESP32 #1.
+4. Caricare i rispettivi firmware sugli ESP32 #2, #3, #4 e #5.
+5. Collegare i componenti ai rispettivi pin GPIO.
+6. Avviare il sistema e pubblicare messaggi MQTT.
+
+## 🚀 Obiettivo del progetto
 
 Realizzare un sistema distribuito, modulare ed espandibile, nel quale più ESP32 comunicano attraverso MQTT.
 
 Ogni scheda è indipendente e si occupa esclusivamente del proprio compito, mentre il broker coordina l'intera comunicazione.
 
-MQTT LAB — 5 ESP32, un solo ecosistema. 😎
+**MQTT LAB — 5 ESP32, un solo ecosistema. 😎**
