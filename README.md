@@ -24,8 +24,6 @@ Esempi di ID: `1`, `2`, `3`, `4`, ecc.
 
 **Topics:**
 
-text
-
 ```text
 led/<ID_LED>/colore
 led/<ID_LED>/luminositá
@@ -40,8 +38,6 @@ led/<ID_LED>/luminositá
 
 **Esempio:**
 
-text
-
 ```text
 Topic: led/1/colore
 Payload: #FF0000
@@ -53,8 +49,6 @@ Payload: 75
 ## 🔊 BUZZER
 
 **Topics:**
-
-text
 
 ```text
 buzzer/<ID_BUZZER>/tempo
@@ -71,8 +65,6 @@ Ogni buzzer possiede una frequenza predefinita, utilizzata quando non viene spec
 
 **Esempio:**
 
-text
-
 ```text
 Topic: buzzer/1/tempo
 Payload: 5
@@ -85,8 +77,6 @@ Payload: 1000
 
 **Topic:**
 
-text
-
 ```text
 lcd/<ID_LED>/testo
 ```
@@ -96,8 +86,6 @@ lcd/<ID_LED>/testo
 Testo da visualizzare sul display LCD tramite I2C.
 
 **Esempio:**
-
-text
 
 ```text
 Topic: lcd/1/testo
@@ -109,8 +97,6 @@ Payload: Ciao MQTT!
 L'ultimo ESP32 è un subscriber universale.
 
 Si iscrive al topic:
-
-text
 
 ```text
 #
