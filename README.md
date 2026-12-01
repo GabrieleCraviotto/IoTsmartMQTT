@@ -34,7 +34,9 @@ led/<ID_LED>/luminositá
 - `colore`: codice HEX oppure nome comune (`#FF0000`, `rosso`, `blu`, `verde`).
 - `luminositá`: percentuale da 0 a 100.
   - `0` = spento
-  - `100` = luminosità massima (<- default se non specificato)
+  - `100` = luminosità massima
+
+NOTA: `luminositá` è opzionale, se omessa si usa come default 100
 
 **Esempio:**
 
@@ -61,7 +63,7 @@ buzzer/<ID_BUZZER>/frequenza
   - `0` = spegnimento immediato.
 - `frequenza`: frequenza sonora in Hz.
 
-Ogni buzzer possiede una frequenza predefinita, utilizzata quando non viene specificata una nuova frequenza.
+NOTA: `frequenza` è opzionale, se omessa si usa come default 2 kHz
 
 **Esempio:**
 
