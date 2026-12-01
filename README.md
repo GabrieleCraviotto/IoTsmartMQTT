@@ -34,7 +34,7 @@ led/<ID_LED>/luminositá
 - `colore`: codice HEX oppure nome comune (`#FF0000`, `rosso`, `blu`, `verde`).
 - `luminositá`: percentuale da 0 a 100.
   - `0` = spento
-  - `100` = luminosità massima
+  - `100` = luminosità massima (<- default se non specificato)
 
 **Esempio:**
 
