@@ -25,3 +25,13 @@ Di seguito è riportata la suddivisione delle responsabilità e delle attività 
 ## Nota organizzativa
 
 Ogni membro è responsabile dello sviluppo, del test e della verifica del corretto funzionamento della propria breadboard. Le diverse componenti dovranno essere integrate tra loro per garantire il funzionamento coordinato dell'intero sistema.
+
+## Aggiunta collaboratori
+
+Da decidere se approvare o rifiutare:
+
+- Paolo Guglielmone
+
+Da affidare un compito/lavoro:
+
+- ...
