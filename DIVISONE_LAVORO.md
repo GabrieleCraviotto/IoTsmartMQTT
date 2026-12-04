@@ -30,7 +30,7 @@ Ogni membro è responsabile dello sviluppo, del test e della verifica del corret
 
 Da decidere se approvare o rifiutare:
 
-- Paolo Guglielmone
+- ...
 
 Da affidare un compito/lavoro:
 
