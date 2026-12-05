@@ -80,7 +80,7 @@ Payload: 1000
 **Topic:**
 
 ```text
-lcd/<ID_LED>/testo
+lcd/<ID_LCD>/testo
 ```
 
 **Payload:**
