@@ -104,11 +104,12 @@ Si iscrive al topic:
 #
 ```
 
-Riceve tutti i messaggi pubblicati sul broker, indipendentemente dal dispositivo di destinazione.
+Riceve tutti i messaggi pubblicati sul broker attraverso la wild card.
 
-Non vengono utilizzati topic di stato.
-
-Successivamente ospiterà una pagina web con lo stato dei componenti.
+Ospiterà una web interattiva:
+* Ci sará un database interno con tutti gli stati attuali dei componenti ricevuti tramite wildcard.
+* Ci sará una tabella dinamica che visualizzerá i dati del database.
+* L'ultima colonna della tabella avrá un tasto di refresh che fará una richiesta di aggiornamento al topic `<COMPONENTE>/<ID>/state/<DATO>`.
 
 ## 🔌 Hardware necessario
 
