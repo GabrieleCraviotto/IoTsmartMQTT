@@ -1,6 +1,6 @@
 # Inserisco qui degli esempi di codice per aiurarvi a programmare
 
-# ES 1: Callback per il client/subriber LED
+## ES 1: Callback per il client/subriber LED
 
 ```cpp
 void onColorReceived(const char* topic, const char* payload);
