@@ -8,6 +8,11 @@
     - Verifica Windows, rete, download, integrita' ZIP e presenza di silabser.inf.
     - Installa il pacchetto con PnPUtil e verifica il risultato nel Driver Store.
     - Registra tutte le operazioni in un file di log.
+.NOTES
+    STATUS: PENDING VALIDATION
+    Lo script di installazione non e' ancora stato testato.
+    Rimuovere questo avviso dopo aver verificato e confermato
+    il corretto funzionamento dell'installazione.
 .PARAMETER Force
     Esegue comunque download e tentativo di aggiunta/associazione anche se silabser.inf risulta gia' presente.
 .EXAMPLE
