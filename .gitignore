@@ -1,0 +1,2 @@
+# Esclude tutte le cartelle di build create dallo script
+build/
