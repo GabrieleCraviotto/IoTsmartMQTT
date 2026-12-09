@@ -213,3 +213,7 @@ La documentazione dovrà essere aggiornata parallelamente allo sviluppo.
 | `main` | Prototipo con un ESP32 | Completata |
 | `5esp32` | Architettura distribuita | In sviluppo |
 | `6esp32` | Integrazione cloud | Pianificata |
+
+## 8\. TO-DO Temporanei 😅
+
+- Finalizzare che topic mqtt voglio usare (con o senza set?) `⚠️ ALTA PRIORITÁ ⚠️`
