@@ -7,9 +7,9 @@ Un laboratorio MQTT basato su 5 ESP32, in cui ogni scheda svolge un compito spec
 | ESP32 | Ruolo | Funzione |
 | --- | --- | --- |
 | #1 | MQTT Broker | Gestisce e smista i messaggi MQTT |
-| #2 | LED Subscriber | Controlla LED multicolore |
-| #3 | Buzzer Subscriber | Controlla buzzer |
-| #4 | LCD Subscriber | Controlla display LCD I2C |
+| #2 | LED Subscriber | Controlla vari LED multicolore |
+| #3 | Buzzer Subscriber | Controlla vari buzzer |
+| #4 | LCD Subscriber | Controlla vari display LCD I2C |
 | #5 | Universal Subscriber | Riceve tutti i messaggi MQTT |
 
 Tutti gli ESP32 sono collegati alla stessa rete Wi-Fi.
