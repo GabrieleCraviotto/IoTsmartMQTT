@@ -1,8 +1,8 @@
-# 🔥 MQTT LAB — ESP32 Distributed System
+# MQTT LAB — ESP32 Distributed System
 
 Un laboratorio MQTT basato su 5 ESP32, in cui ogni scheda svolge un compito specifico. La comunicazione avviene tramite un broker MQTT ospitato direttamente su un ESP32.
 
-## 🧠 Architettura
+## Architettura
 
 | ESP32 | Ruolo | Funzione |
 | --- | --- | --- |
@@ -14,13 +14,13 @@ Un laboratorio MQTT basato su 5 ESP32, in cui ogni scheda svolge un compito spec
 
 Tutti gli ESP32 sono collegati alla stessa rete Wi-Fi.
 
-## 📡 Struttura MQTT
+## Struttura MQTT
 
 Gli ID permettono di gestire più componenti dello stesso tipo.
 
 Esempi di ID: `1`, `2`, `3`, `4`, ecc.
 
-## 💡 LED
+## LED
 
 **Topics:**
 
@@ -48,7 +48,7 @@ Topic: led/1/luminositá
 Payload: 75
 ```
 
-## 🔊 BUZZER
+## BUZZER
 
 **Topics:**
 
@@ -75,7 +75,7 @@ Topic: buzzer/1/frequenza
 Payload: 1000
 ```
 
-## 🖥️ LCD
+## LCD
 
 **Topic:**
 
@@ -94,7 +94,7 @@ Topic: lcd/1/testo
 Payload: Ciao MQTT!
 ```
 
-## 🌐 ESP32 #5 — Universal Subscriber
+## ESP32 #5 — Universal Subscriber
 
 L'ultimo ESP32 è un subscriber universale.
 
@@ -111,7 +111,7 @@ Ospiterà una web interattiva:
 * Ci sará una tabella dinamica che visualizzerá i dati del database.
 * L'ultima colonna della tabella avrá un tasto di refresh che fará una richiesta di aggiornamento al topic `<COMPONENTE>/<ID>/state/<DATO>`.
 
-## 🔌 Hardware necessario
+## Hardware necessario
 
 - 5 × ESP32 DevKit
 - LED RGB oppure LED addressable WS2812B
@@ -121,7 +121,7 @@ Ospiterà una web interattiva:
 - Alimentazione adeguata ai componenti
 - Rete Wi-Fi
 
-## 🛠️ Software e librerie
+## Software e librerie
 
 - Arduino IDE
 - ESP32 Arduino Core
@@ -130,7 +130,7 @@ Ospiterà una web interattiva:
 - ArduinoJson (per eventuali messaggi JSON)
 - LiquidCrystal\_I2C per il display LCD
 
-## ⚙️ Configurazione
+## Configurazione
 
 1. Configurare SSID e password Wi-Fi.
 2. Configurare l'indirizzo IP del broker MQTT.
@@ -139,10 +139,10 @@ Ospiterà una web interattiva:
 5. Collegare i componenti ai rispettivi pin GPIO.
 6. Avviare il sistema e pubblicare messaggi MQTT.
 
-## 🚀 Obiettivo del progetto
+## Obiettivo del progetto
 
 Realizzare un sistema distribuito, modulare ed espandibile, nel quale più ESP32 comunicano attraverso MQTT.
 
 Ogni scheda è indipendente e si occupa esclusivamente del proprio compito, mentre il broker coordina l'intera comunicazione.
 
-**MQTT LAB — 5 ESP32, un solo ecosistema. 😎**
+**MQTT LAB — 5 ESP32, un solo ecosistema.**
