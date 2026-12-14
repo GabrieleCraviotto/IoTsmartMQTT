@@ -158,4 +158,4 @@ Ho scritto solo i primi in italino e inglese, poi bisogna finirli!
 
 ## 13. Nota Bene
 
-Questa per adesso é ancora una propsta di protocollo, bisogna ancora ultimarla e deciderla bene.
+Questa per adesso é ancora una proposta di protocollo, bisogna ancora ultimarla e deciderla bene.
