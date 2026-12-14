@@ -8,10 +8,10 @@ Di seguito è riportata la suddivisione delle responsabilità e delle attività 
   - Gestione della breadboard con ESP32 dedicato al ruolo di broker.
   - Definizione delle decisioni strategiche e della direzione generale del progetto.
   - Gestione del repository e dell'organizzazione del lavoro su GitHub.
-- **Alberto Ceresi e Giacomo Cima**
+- **Alberto Ceresi e Marco Bianchi**
   - Gestione della breadboard con ESP32 collegato alla striscia LED ARGB.
   - Implementazione e gestione del controllo dei LED.
-- **Paolo Gugliemone**
+- **Paolo Gugliemone e Matteo Bado**
   - Gestione della breadboard con ESP32 collegato al display LCD tramite interfaccia I²C.
   - Implementazione e gestione della visualizzazione delle informazioni sul display.
 - **Alessio Cioria e Ermes Rexha**
@@ -21,6 +21,12 @@ Di seguito è riportata la suddivisione delle responsabilità e delle attività 
   - Gestione della breadboard con ESP32 iscritto a tutti i topic MQTT tramite wildcard.
   - Sviluppo e gestione del server web ospitato sull'ESP32.
   - Gestione della comunicazione tra il server web e i dispositivi collegati al sistema.
+- **Sebastiano Baffi e Simon Damasco"
+  - <SENDER> Gestione esp32 con termoresistenza.
+- **Sebastian Apostu e Giacomo Cima**
+  - <SENDER> Gestione esp32 con server tempo;
+- **Christian Luppino e Eleonora Lanteri**
+  - DA DECIDERE
 
 ## Nota organizzativa
 
