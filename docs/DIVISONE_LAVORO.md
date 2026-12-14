@@ -14,7 +14,7 @@ Di seguito è riportata la suddivisione delle responsabilità e delle attività 
 - **Paolo Gugliemone e Sebastiano Baffi**
   - Gestione della breadboard con ESP32 collegato al display LCD tramite interfaccia I²C.
   - Implementazione e gestione della visualizzazione delle informazioni sul display.
-- **Alessio Cioria**
+- **Alessio Cioria e Ermes Rexha**
   - Gestione della breadboard con ESP32 collegato al buzzer.
   - Implementazione e gestione delle segnalazioni acustiche.
 - **Samuele Ciolini**
