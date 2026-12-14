@@ -21,7 +21,7 @@ Di seguito è riportata la suddivisione delle responsabilità e delle attività 
   - Gestione della breadboard con ESP32 iscritto a tutti i topic MQTT tramite wildcard.
   - Sviluppo e gestione del server web ospitato sull'ESP32.
   - Gestione della comunicazione tra il server web e i dispositivi collegati al sistema.
-- **Sebastiano Baffi e Simon Damasco"
+- **Sebastiano Baffi e Simon Damasco**
   - <SENDER> Gestione esp32 con termoresistenza.
 - **Sebastian Apostu e Giacomo Cima**
   - <SENDER> Gestione esp32 con server tempo;
