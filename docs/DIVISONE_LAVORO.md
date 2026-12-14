@@ -11,7 +11,7 @@ Di seguito è riportata la suddivisione delle responsabilità e delle attività 
 - **Alberto Ceresi e Giacomo Cima**
   - Gestione della breadboard con ESP32 collegato alla striscia LED ARGB.
   - Implementazione e gestione del controllo dei LED.
-- **Paolo Gugliemone e Sebastiano Baffi**
+- **Paolo Gugliemone**
   - Gestione della breadboard con ESP32 collegato al display LCD tramite interfaccia I²C.
   - Implementazione e gestione della visualizzazione delle informazioni sul display.
 - **Alessio Cioria e Ermes Rexha**
