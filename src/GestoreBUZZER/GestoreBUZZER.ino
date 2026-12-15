@@ -1,3 +1,5 @@
+// TO-DO: Fix intentazione come specificato nelle indicazioni del progetto
+
 #include <WiFi.h>
 #include <PubSubClient.h>
 
