@@ -1,0 +1,96 @@
+name: Reject signed commits
+
+on:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-revert:
+    if: >
+      startsWith(github.ref, 'refs/heads/') &&
+      github.event.deleted == false
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check commit signatures
+        id: signatures
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const commits = context.payload.commits || [];
+            const offenders = [];
+
+            for (const item of commits) {
+              const { data } = await github.rest.repos.getCommit({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: item.id
+              });
+
+              const signature = data.commit.verification.signature;
+
+              if (signature !== null) {
+                core.warning(`Signed commit detected: ${item.id}`);
+                offenders.push(item.id);
+              } else {
+                core.info(`Unsigned commit accepted: ${item.id}`);
+              }
+            }
+
+            core.setOutput('offenders', offenders.join('\n'));
+
+            if (offenders.length === 0) {
+              core.info('No signed commits found.');
+            }
+
+      - name: Checkout pushed branch
+        if: steps.signatures.outputs.offenders != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.after }}
+          fetch-depth: 0
+
+      - name: Configure Git identity
+        if: steps.signatures.outputs.offenders != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Revert signed commits
+        if: steps.signatures.outputs.offenders != ''
+        env:
+          OFFENDERS: ${{ steps.signatures.outputs.offenders }}
+        run: |
+          set -euo pipefail
+
+          echo "Reverting signed commits..."
+
+          mapfile -t COMMITS <<< "$OFFENDERS"
+
+          # Revert newest commits first.
+          for ((i=${#COMMITS[@]}-1; i>=0; i--)); do
+            SHA="${COMMITS[$i]}"
+
+            echo "Processing $SHA"
+
+            read -ra INFO <<< "$(git rev-list --parents -n 1 "$SHA")"
+            PARENT_COUNT=$((${#INFO[@]} - 1))
+
+            if [ "$PARENT_COUNT" -eq 0 ]; then
+              echo "::error::Cannot automatically revert root commit $SHA"
+              exit 1
+            elif [ "$PARENT_COUNT" -gt 1 ]; then
+              # For merge commits, use the first parent as mainline.
+              git revert --no-edit -m 1 "$SHA"
+            else
+              git revert --no-edit "$SHA"
+            fi
+          done
+
+      - name: Push reverts
+        if: steps.signatures.outputs.offenders != ''
+        run: |
+          git push origin "HEAD:${GITHUB_REF}"
