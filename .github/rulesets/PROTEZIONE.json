@@ -1,0 +1,40 @@
+{
+  "id": 29864108,
+  "name": "PROTEZIONE",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "GabrieleCraviotto/IoTsmartMQTT",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/heads/main"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "required_linear_history"
+    },
+    {
+      "type": "creation"
+    },
+    {
+      "type": "update"
+    }
+  ],
+  "bypass_actors": [
+    {
+      "actor_id": 158551679,
+      "actor_type": "User",
+      "bypass_mode": "exempt"
+    }
+  ]
+}
