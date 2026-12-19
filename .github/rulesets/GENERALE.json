@@ -1,9 +1,6 @@
 {
-  "id": 28615247,
   "name": "GENERALE",
   "target": "branch",
-  "source_type": "Repository",
-  "source": "GabrieleCraviotto/IoTsmartMQTT",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
@@ -15,13 +12,13 @@
   },
   "rules": [
     {
+      "type": "creation"
+    },
+    {
       "type": "deletion"
     },
     {
       "type": "non_fast_forward"
-    },
-    {
-      "type": "creation"
     },
     {
       "type": "required_linear_history"
