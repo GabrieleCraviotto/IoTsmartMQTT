@@ -1,3 +1,5 @@
+# MOTIVAZIONE: Scoraggiare i caricamenti manuali tramite GitHub Web Editor e favorire l'utilizzo di Git in locale
+
 name: Reject signed commits
 
 on:
@@ -17,7 +19,7 @@ jobs:
     steps:
       - name: Check commit signatures
         id: signatures
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const commits = context.payload.commits || [];
@@ -48,7 +50,7 @@ jobs:
 
       - name: Checkout pushed branch
         if: steps.signatures.outputs.offenders != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.after }}
           fetch-depth: 0
