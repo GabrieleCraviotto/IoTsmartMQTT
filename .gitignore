@@ -1,2 +1,5 @@
 # Esclude tutte le cartelle di build create dallo script
 build/
+
+# macOS fix principalmente per Mattia Zorzoli
+.DS_Store
