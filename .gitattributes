@@ -1,0 +1,10 @@
+# Rilevamento automatico dei file di testo
+* text=auto
+
+# File PowerShell
+*.ps1 text eol=crlf
+
+# File JSON e YAML
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
