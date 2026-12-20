@@ -2,7 +2,7 @@
 # Documentazione: https://docs.arduino.cc/arduino-cli/sketch-project-file/
 
 profiles:
-  default:
-    fqbn: esp32:esp32:esp32
+    default:
+        fqbn: esp32:esp32:esp32
 
 default_profile: default
