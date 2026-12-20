@@ -9,6 +9,9 @@ Alcuni esempi preliminari di comandi:
 ## Help
 python arduino.py help
 
+## Tenta di aggiungere arduino-cli al PATH
+python arduino.py fix-path
+
 ## Installa/aggiorna gli indici
 python arduino.py setup
 
