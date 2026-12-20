@@ -15,4 +15,6 @@ L'obiettivo è documentare:
 
 // tutti i vari collegamenti<br>
 
+// Cavi? magari `22 AWG solid core` ma da verificare con quelli veramente disponibili in laboratorio
+
 // ...<br>
